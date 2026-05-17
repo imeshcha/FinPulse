@@ -34,6 +34,27 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              (function() {
+                try {
+                  if (typeof window !== 'undefined' && window.ethereum === undefined) {
+                    Object.defineProperty(window, 'ethereum', {
+                      value: null,
+                      writable: true,
+                      configurable: true
+                    });
+                  }
+                } catch (e) {
+                  // Ignore errors from extension conflicts
+                }
+              })();
+            `,
+          }}
+        />
+      </head>
       <body className={`${inter.variable} ${jetbrainsMono.variable} antialiased bg-background`}>
         <Providers>{children}</Providers>
       </body>
